@@ -626,10 +626,155 @@ footer strong {
     min-width: auto;
   }
 }
+
+/* إعدادات اللغة والألوان - تحافظ على مقاسات وتخطيط الموقع */
+#site-settings {
+  position: fixed; top: 12px; left: 12px; z-index: 2000;
+  display: flex; gap: 7px; direction: ltr;
+  padding: 6px; background: rgba(255,255,255,.96);
+  border: 1px solid #ddd; border-radius: 10px;
+  box-shadow: 0 2px 12px rgba(0,0,0,.14);
+}
+#site-settings button {
+  min-width: 42px; padding: 8px 11px; border: 0;
+  border-radius: 7px; background: #ff3030; color: #fff;
+  font: 700 13px Cairo, sans-serif; cursor: pointer;
+}
+html.site-light { color-scheme: light; }
+html.site-light body { background: #fff !important; color: #222 !important; }
+html.site-light header,
+html.site-light .services,
+html.site-light .about,
+html.site-light footer,
+html.site-light .card,
+html.site-light .gallery-item,
+html.site-light .modal-box,
+html.site-light .field input,
+html.site-light .field textarea,
+html.site-light .field select,
+html.site-light .product-table td,
+html.site-light .product-details td {
+  background: #fff !important; color: #222 !important;
+}
+html.site-light header { border-bottom-color: #e5e5e5 !important; }
+html.site-light footer { background: #f7f7f7 !important; border-top-color: #e5e5e5 !important; }
+html.site-light .hero {
+  background: radial-gradient(circle at 80% 50%, #ffe5e5, transparent 48%), #fff !important;
+}
+html.site-light .card,
+html.site-light .gallery-item,
+html.site-light .modal-box { border-color: #e2e2e2 !important; }
+html.site-light .work {
+  background: linear-gradient(140deg, #fff0f0, #f2f2f2) !important;
+  color: #222 !important; border-color: #ddd !important;
+}
+html.site-light .product-visual {
+  background: radial-gradient(circle at 25% 20%, rgba(255,255,255,.8), transparent 35%),
+              linear-gradient(135deg, #ffe4e4, #f2f2f2 70%) !important;
+  border-color: #e5bcbc !important;
+}
+html.site-light .product-table th,
+html.site-light .product-details th { background: #f4f4f4 !important; color: #d92323 !important; }
+html.site-light .product-table td,
+html.site-light .product-details td { background: #fff !important; }
+html.site-light .field input,
+html.site-light .field textarea,
+html.site-light .field select { border-color: #ccc !important; }
+html.site-light .logo span,
+html.site-light nav a,
+html.site-light .close,
+html.site-light footer strong { color: #222 !important; }
+html.site-light .hero p,
+html.site-light .section-title p,
+html.site-light .card p,
+html.site-light .about p,
+html.site-light .contact p,
+html.site-light .gallery-item p,
+html.site-light footer,
+html.site-light .modal-box .sub,
+html.site-light .success-note,
+html.site-light .hint,
+html.site-light .file-name { color: #666 !important; }
+html.site-light .field input::placeholder,
+html.site-light .field textarea::placeholder { color: #888 !important; }
+html.site-dark { color-scheme: dark; }
+html[dir="ltr"] body { direction: ltr; }
+html[dir="ltr"] nav { direction: ltr; }
+html[dir="ltr"] .hero-content { margin-left: 0; margin-right: auto; }
+@media(max-width:700px) {
+  #site-settings { top: 8px; left: 8px; }
+}
+
+
+.gallery-image-placeholder {
+  width: 100%;
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed #bbb;
+  border-radius: 10px;
+  background: #f5f5f5;
+  color: #777;
+  font-size: 15px;
+  font-weight: 700;
+}
+html.site-dark .gallery-image-placeholder {
+  background: #252525;
+  border-color: #666;
+  color: #ccc;
+}
+
+
+/* شريط البحث عن الخدمات */
+.service-search-wrap{position:relative;flex:1;max-width:300px;min-width:190px;z-index:20}
+.service-search{width:100%;padding:11px 42px 11px 14px;border:1px solid #444;border-radius:25px;background:#1b1b1b;color:#fff;font:600 14px Cairo,sans-serif;outline:none;transition:.2s}
+.service-search:focus{border-color:#ff3030;box-shadow:0 0 0 3px #ff303033}
+.service-search-icon{position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:17px;pointer-events:none}
+.service-search-results{display:none;position:absolute;top:calc(100% + 8px);right:0;left:0;background:#1b1b1b;border:1px solid #444;border-radius:12px;box-shadow:0 12px 30px #0008;overflow:hidden;max-height:300px;overflow-y:auto}
+.service-search-results.show{display:block}
+.service-search-result{display:block;width:100%;padding:11px 14px;text-align:right;background:transparent;color:#fff;border:0;border-bottom:1px solid #333;font:600 14px Cairo,sans-serif;cursor:pointer}
+.service-search-result:last-child{border-bottom:0}
+.service-search-result:hover,.service-search-result:focus{background:#352020;color:#ff7777;outline:none}
+.service-search-empty{padding:12px;color:#bbb;font-size:13px}
+html.site-light .service-search{background:#fff;color:#222;border-color:#ccc}
+html.site-light .service-search-results{background:#fff;border-color:#ddd}
+html.site-light .service-search-result{color:#222;border-bottom-color:#eee}
+html.site-light .service-search-result:hover{background:#fff0f0;color:#b22}
+@media(max-width:850px){header nav{flex-wrap:wrap}.service-search-wrap{order:3;flex-basis:100%;max-width:none}.service-search-results{z-index:50}}
+
+/* زر واتساب عائم أسفل الصفحة */
+.whatsapp-float {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 3000;
+  width: 62px;
+  height: 62px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #25D366;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(0,0,0,.25);
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.whatsapp-float:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 7px 18px rgba(0,0,0,.3);
+}
+.whatsapp-float svg { width: 35px; height: 35px; fill: currentColor; }
+
 </style>
 </head>
 
 <body>
+<div id="site-settings" aria-label="إعدادات الموقع">
+  <button type="button" id="languageToggle">English</button>
+  <button type="button" id="themeToggle" aria-label="تغيير ألوان الموقع">🌙</button>
+</div>
 
 <!-- القائمة الرئيسية -->
 
@@ -639,6 +784,13 @@ footer strong {
 
       <div class="logo">
         لؤلؤ <span>PRINT</span>
+      </div>
+
+      <div class="service-search-wrap">
+        <span class="service-search-icon" aria-hidden="true">⌕</span>
+        <input id="serviceSearch" class="service-search" type="search"
+          placeholder="ابحث عن خدمة..." aria-label="ابحث عن خدمة" autocomplete="off">
+        <div id="serviceSearchResults" class="service-search-results" role="listbox" aria-label="نتائج البحث"></div>
       </div>
 
       <ul>
@@ -955,6 +1107,9 @@ footer strong {
 
 <script>
 
+// دالة مؤقتة حتى يتم تحميل إعدادات الترجمة في نهاية الصفحة
+window.siteText = window.siteText || function (value) { return value; };
+
 "use strict";
 
 // رقم واتساب المطبعة
@@ -1022,35 +1177,88 @@ let selectedService = "";
 
 // عرض الخدمات
 
-services.forEach(service => {
-
-  const card = document.createElement("div");
-  card.className = "card";
-
-  const icon = document.createElement("div");
-  icon.className = "icon";
-  icon.textContent = service.icon;
-
-  const title = document.createElement("h3");
-  title.textContent = service.name;
-
-  const desc = document.createElement("p");
-  desc.textContent = service.desc;
-
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "btn";
-  button.textContent = "اطلب الآن";
-
-  button.addEventListener("click", () => {
-    openModal(service.name);
+function renderServices() {
+  servicesContainer.replaceChildren();
+  services.forEach(service => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const icon = document.createElement("div");
+    icon.className = "icon";
+    icon.textContent = service.icon;
+    const title = document.createElement("h3");
+    title.textContent = siteText(service.name);
+    const desc = document.createElement("p");
+    desc.textContent = siteText(service.desc);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "btn";
+    button.textContent = siteText("اطلب الآن");
+    button.addEventListener("click", () => openModal(service.name));
+    card.append(icon, title, desc, button);
+    servicesContainer.appendChild(card);
   });
+}
+renderServices();
 
-  card.append(icon, title, desc, button);
+// البحث الفوري عن الخدمات
+(function setupServiceSearch(){
+  const input = document.getElementById("serviceSearch");
+  const results = document.getElementById("serviceSearchResults");
+  if (!input || !results) return;
 
-  servicesContainer.appendChild(card);
+  const normalize = value => String(value || "")
+    .toLowerCase()
+    .replace(/[\u064B-\u065F\u0670]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .trim();
 
-});
+  function showResults(){
+    const query = normalize(input.value);
+    results.replaceChildren();
+    if (!query) { results.classList.remove("show"); return; }
+
+    const matches = services.filter(service =>
+      normalize(service.name + " " + service.desc).includes(query)
+    );
+
+    if (!matches.length) {
+      const empty = document.createElement("div");
+      empty.className = "service-search-empty";
+      empty.textContent = "ملقيناش الخدمة دي. جرّب كلمة تانية.";
+      results.appendChild(empty);
+    } else {
+      matches.forEach(service => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "service-search-result";
+        button.setAttribute("role", "option");
+        button.textContent = service.icon + "  " + service.name;
+        button.addEventListener("click", () => {
+          input.value = service.name;
+          results.classList.remove("show");
+          document.getElementById("services").scrollIntoView({behavior:"smooth"});
+          openModal(service.name);
+        });
+        results.appendChild(button);
+      });
+    }
+    results.classList.add("show");
+  }
+
+  input.addEventListener("input", showResults);
+  input.addEventListener("focus", showResults);
+  input.addEventListener("keydown", event => {
+    if (event.key === "Escape") results.classList.remove("show");
+    if (event.key === "Enter") {
+      const first = results.querySelector("button");
+      if (first) { event.preventDefault(); first.click(); }
+    }
+  });
+  document.addEventListener("click", event => {
+    if (!event.target.closest(".service-search-wrap")) results.classList.remove("show");
+  });
+})();
 
 // فتح نافذة الطلب
 
@@ -1059,7 +1267,7 @@ function openModal(service) {
   selectedService = service;
 
   document.getElementById("modalTitle").textContent =
-    "طلب " + service;
+    siteText("طلب ") + siteText(service);
 
   const modal = document.getElementById("orderModal");
 
@@ -1121,6 +1329,12 @@ const portfolioSections = [
     id: "gifts",
     name: "الهدايا والمجات",
     icon: "🎁"
+  },
+
+  {
+    id: "magic-mirrors",
+    name: "المرايات السحرية",
+    icon: "🪞"
   }
 
 ];
@@ -1144,7 +1358,7 @@ let activeCategory = null;
 // ثم أضف بيانات كل صورة داخل القائمة بالأسفل.
 
 const galleryItems = [
-  {"category": "printing", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 1", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+  {"category": "printing", "src": "photo_5994794268498792567_y.jpg", "name": "عينة السحابة الإلكترونية 1", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
   {"category": "printing", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 2", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
   {"category": "printing", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 3", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
   {"category": "printing", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 4", "description": "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
@@ -1186,7 +1400,19 @@ const galleryItems = [
   {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 7", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
   {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 8", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
   {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 9", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
-  {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 10", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30}
+  {"category": "gifts", "src": "images/cloud-character.webp", "name": "عينة السحابة الإلكترونية 10", "description": "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.", "size": "40 × 30 سم", "price": 30},
+
+  // عشر خانات جاهزة لإضافة صور المرايات السحرية لاحقًا.
+  {"category": "magic-mirrors", "src": "photo_5994794268498792567_y.jpg", "name": "المراية  1", "description": "photo_5994794268498792567_y.jpg", "size": "30*40", "price": ""},
+  {"category": "magic-mirrors", "src": "photo_5994794268498792567_y.jpg", "name": "المراية السحرية 2", "description": "أضف صورة المراية السحرية هنا.", "size": "", "price": ""},
+  {"category": "magic-mirrors", "src": "", "name": "المراية السحرية 3", "description": "أضف صورة المراية السحرية هنا.", "size": "", "price": ""},
+  {"category": "magic-mirrors", "src": "", "name": "المراية السحرية 4", "description": "أضف صورة المراية السحرية هنا.", "size": "", "price": ""},
+  {"category": "magic-mirrors", "src": "", "name": "المراية السحرية 5", "description": "أضف صورة المراية السحرية هنا.", "size": "", "price": ""},
+  {"category": "magic-mirrors", "src": "", "name": "المراية السحرية 6", "description": "أضف صورة المراية السحرية هنا.", "size": "", "price": ""},
+  {"category": "magic-mirrors", "src": "", "name": "المراية السحرية 7", "description": "أضف صورة المراية السحرية هنا.", "size": "", "price": ""},
+  {"category": "magic-mirrors", "src": "", "name": "المراية السحرية 8", "description": "أضف صورة المراية السحرية هنا.", "size": "", "price": ""},
+  {"category": "magic-mirrors", "src": "", "name": "المراية السحرية 9", "description": "أضف صورة المراية السحرية هنا.", "size": "", "price": ""},
+  {"category": "magic-mirrors", "src": "", "name": "المراية السحرية 10", "description": "أضف صورة المراية السحرية هنا.", "size": "", "price": ""}
 ];
 
 // عرض أقسام المعرض
@@ -1203,7 +1429,7 @@ function renderCategories() {
     button.className = "work";
 
     button.textContent =
-      section.icon + " " + section.name;
+      section.icon + " " + siteText(section.name);
 
     button.addEventListener("click", () => {
       openGallery(section);
@@ -1221,7 +1447,7 @@ function openGallery(section) {
 
   activeCategory = section;
 
-  galleryTitle.textContent = section.name;
+  galleryTitle.textContent = siteText(section.name);
 
   portfolioCategories.hidden = true;
   galleryView.hidden = false;
@@ -1251,7 +1477,7 @@ function renderGallery() {
   if (!items.length) {
     const empty = document.createElement("p");
     empty.className = "empty-gallery";
-    empty.textContent = "لا توجد عينات في هذا القسم حاليًا.";
+    empty.textContent = siteText("لا توجد عينات في هذا القسم حاليًا.");
     galleryImages.appendChild(empty);
     return;
   }
@@ -1260,23 +1486,31 @@ function renderGallery() {
     const wrapper = document.createElement("article");
     wrapper.className = "gallery-item";
 
-    const img = document.createElement("img");
-    img.src = item.src;
-    img.alt = item.name;
-    img.loading = "lazy";
-    img.addEventListener("click", () => openLightbox(item.src, item.name));
+    if (item.src) {
+      const img = document.createElement("img");
+      img.src = item.src;
+      img.alt = item.name;
+      img.loading = "lazy";
+      img.addEventListener("click", () => openLightbox(item.src, item.name));
+      wrapper.appendChild(img);
+    } else {
+      const placeholder = document.createElement("div");
+      placeholder.className = "gallery-image-placeholder";
+      placeholder.textContent = siteText("أضف الصورة هنا");
+      wrapper.appendChild(placeholder);
+    }
 
     const title = document.createElement("h3");
-    title.textContent = item.name;
+    title.textContent = siteText(item.name);
 
     const caption = document.createElement("p");
-    caption.textContent = item.description;
+    caption.textContent = siteText(item.description);
 
     const table = document.createElement("table");
     table.className = "product-table";
 
     const head = document.createElement("tr");
-    head.innerHTML = "<th>المقاس</th><th>السعر</th>";
+    head.innerHTML = "<th>" + siteText("المقاس") + "</th><th>" + siteText("السعر") + "</th>";
 
     const row = document.createElement("tr");
 
@@ -1284,7 +1518,7 @@ function renderGallery() {
     sizeCell.textContent = item.size;
 
     const priceCell = document.createElement("td");
-    priceCell.textContent = item.price + " جنيه";
+    priceCell.textContent = item.price + " " + siteText("جنيه");
 
     row.append(sizeCell, priceCell);
     table.append(head, row);
@@ -1292,10 +1526,14 @@ function renderGallery() {
     const orderButton = document.createElement("button");
     orderButton.type = "button";
     orderButton.className = "btn product-order";
-    orderButton.textContent = "اطلب المنتج الآن";
+    orderButton.textContent = siteText("اطلب المنتج الآن");
     orderButton.addEventListener("click", () => orderProduct(item));
 
-    wrapper.append(img, title, caption, table, orderButton);
+    if (item.src) {
+      wrapper.append(title, caption, table, orderButton);
+    } else {
+      wrapper.append(title, caption);
+    }
     galleryImages.appendChild(wrapper);
   });
 }
@@ -1533,6 +1771,166 @@ ${files.length
 renderCategories();
 
 </script>
+
+
+<script>
+(function () {
+  "use strict";
+  const root = document.documentElement;
+  const translations = {
+    "الرئيسية":"Home", "خدماتنا":"Our Services", "أعمالنا":"Our Work", "طلب ":"Request ",
+    "من نحن":"About Us", "تواصل معنا":"Contact Us", "لؤلؤ":"Lolo",
+    "أفكارك تستحق":"Your Ideas Deserve", "طباعة مميزة":"Outstanding Printing",
+    "مطبعة لؤلؤ للطباعة والدعاية والإعلان.":"Lolo Printing, Advertising & Marketing.",
+    "نحوّل أفكارك إلى تصميمات ومطبوعات بجودة واحترافية.":"We turn your ideas into high-quality, professional designs and prints.",
+    "اطلب خدمتك الآن":"Request Your Service", "خدمات":"Services",
+    "مطبعة لؤلؤ":"Lolo Printing", "اضغط على الخدمة المطلوبة وابدأ تسجيل طلبك":"Choose a service to start your request",
+    "أعمالنا الإبداعية":"Our Creative Work",
+    "اكتشف مجموعة من أعمالنا في الطباعة والتصميم والدعاية والإعلان":"Explore our printing, design, and advertising work",
+    "رجوع للأقسام":"Back to Categories", "من":"About", "نحن؟":"Us?",
+    "مطبعة لؤلؤ متخصصة في الطباعة والتصميم والدعاية والإعلان.":"Lolo Printing specializes in printing, design, advertising, and marketing.",
+    "نسعى لتقديم أفضل جودة وأفكار إبداعية تناسب احتياجات عملائنا.":"We aim to deliver excellent quality and creative ideas that meet our customers' needs.",
+    "هدفنا تحويل كل فكرة إلى عمل مميز.":"Our goal is to turn every idea into something special.",
+    "تواصل":"Contact", "معنا":"Us", "للطلب والاستفسار تواصل معنا مباشرة عبر واتساب":"For orders and inquiries, contact us directly on WhatsApp",
+    "جميع الحقوق محفوظة لدى":"All rights reserved by", "تصميم وتطوير الموقع بواسطة":"Website designed and developed by",
+    "للتواصل:":"Contact:", "طلب خدمة":"Service Request",
+    "من فضلك املأ البيانات التالية لتسجيل طلبك":"Please fill in the following details to submit your request",
+    "الاسم":"Name", "اكتب اسمك":"Enter your name", "رقم الهاتف":"Phone Number",
+    "رقم التواصل":"Contact number", "تفاصيل الطلب":"Order Details",
+    "اكتب تفاصيل الخدمة التي تريدها...":"Describe the service you need...",
+    "الكمية المطلوبة":"Quantity", "مثلاً 100":"e.g. 100",
+    "المقاس أو الحجم (اختياري)":"Size (optional)", "مثلاً A4 أو 30 × 40":"e.g. A4 or 30 × 40",
+    "موعد التسليم المطلوب (اختياري)":"Required Delivery Date (optional)",
+    "رفع الصور أو الملفات":"Upload Images or Files",
+    "يمكنك اختيار أكثر من صورة أو ملف.":"You can select more than one image or file.",
+    "إرسال الطلب عبر واتساب":"Send Request via WhatsApp",
+    "سيتم فتح واتساب برسالة تحتوي على تفاصيل طلبك. يرجى إرفاق الملفات يدويًا في المحادثة.":"WhatsApp will open with your request details. Please attach files manually in the chat.",
+    "اطلب التصميم ده عبر واتساب":"Order This Design via WhatsApp",
+    "اطلب الآن":"Order Now", "الطباعة":"Printing",
+    "طباعة ورقية وتجارية بمختلف المقاسات.":"Paper and commercial printing in various sizes.",
+    "التصميم الإعلاني":"Advertising Design",
+    "تصميم إعلانات وبوسترات وسوشيال ميديا.":"Ads, posters, and social media designs.",
+    "طباعة المجات":"Mug Printing",
+    "طباعة الأكواب والهدايا حسب التصميم المطلوب.":"Custom printing on mugs and gifts.",
+    "اليافطات واللافتات":"Banners & Signs",
+    "تصميم وتنفيذ اليافطات والإعلانات.":"Design and production of banners and advertisements.",
+    "التابلوهات":"Printed Wall Art", "تابلوهات وديكورات مطبوعة.":"Printed wall art and decorations.",
+    "الكروت الشخصية":"Business Cards", "تصميم وطباعة الكروت الشخصية.":"Business card design and printing.",
+    "الفلايرات والبروشورات":"Flyers & Brochures", "مطبوعات دعائية وتسويقية.":"Promotional and marketing prints.",
+    "خدمات أخرى":"Other Services", "اكتب لنا الخدمة التي تحتاجها.":"Tell us which service you need.",
+    "أعمال الطباعة":"Printing Work", "التصميمات":"Designs",
+    "الهدايا والمجات":"Gifts & Mugs", "المرايات السحرية":"Magic Mirrors",
+    "أضف الصورة هنا":"Add Image Here", "أضف صورة المراية السحرية هنا.":"Add a magic mirror photo here.",
+    "المراية السحرية 1":"Magic Mirror 1", "المراية السحرية 2":"Magic Mirror 2",
+    "المراية السحرية 3":"Magic Mirror 3", "المراية السحرية 4":"Magic Mirror 4",
+    "المراية السحرية 5":"Magic Mirror 5", "المراية السحرية 6":"Magic Mirror 6",
+    "المراية السحرية 7":"Magic Mirror 7", "المراية السحرية 8":"Magic Mirror 8",
+    "المراية السحرية 9":"Magic Mirror 9", "المراية السحرية 10":"Magic Mirror 10",
+    "لا توجد عينات في هذا القسم حاليًا.":"There are no samples in this category yet.",
+    "عينة السحابة الإلكترونية 1":"Cloud Sample 1", "عينة السحابة الإلكترونية 2":"Cloud Sample 2",
+    "عينة السحابة الإلكترونية 3":"Cloud Sample 3", "عينة السحابة الإلكترونية 4":"Cloud Sample 4",
+    "عينة السحابة الإلكترونية 5":"Cloud Sample 5", "عينة السحابة الإلكترونية 6":"Cloud Sample 6",
+    "عينة السحابة الإلكترونية 7":"Cloud Sample 7", "عينة السحابة الإلكترونية 8":"Cloud Sample 8",
+    "عينة السحابة الإلكترونية 9":"Cloud Sample 9", "عينة السحابة الإلكترونية 10":"Cloud Sample 10",
+    "نموذج تجريبي من قسم أعمال الطباعة بنفس تصميم السحابة الإلكترونية.":"A sample from the printing section using the cloud design.",
+    "نموذج تجريبي من قسم التصميمات بنفس تصميم السحابة الإلكترونية.":"A sample from the design section using the cloud design.",
+    "نموذج تجريبي من قسم اليافطات واللافتات بنفس تصميم السحابة الإلكترونية.":"A sample from the banners and signs section using the cloud design.",
+    "نموذج تجريبي من قسم الهدايا والمجات بنفس تصميم السحابة الإلكترونية.":"A sample from the gifts and mugs section using the cloud design.",
+    "المقاس":"Size", "السعر":"Price", "جنيه":"EGP", "اطلب المنتج الآن":"Order This Product",
+    "English":"English", "العربية":"العربية", "رجوع":"Back", "مطبعة لؤلؤ | للطباعة والدعاية والإعلان":"Lolo Printing | Printing & Advertising"
+  };
+
+  window.siteText = function (value) {
+    if ((localStorage.getItem("siteLanguage") || "ar") === "ar") return value;
+    return translations[value] || value;
+  };
+
+  function translatePage(lang) {
+    root.lang = lang;
+    root.dir = lang === "ar" ? "rtl" : "ltr";
+    document.title = lang === "ar" ? "مطبعة لؤلؤ | للطباعة والدعاية والإعلان" : "Lolo Printing | Printing & Advertising";
+    document.getElementById("languageToggle").textContent = lang === "ar" ? "English" : "العربية";
+
+    // Translate the existing page text while preserving its HTML structure and styling.
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const original = node.nodeValue.trim();
+      if (!original) return;
+      const translated = lang === "ar"
+        ? (node.__arabicOriginal || original)
+        : (translations[original] || original);
+      if (lang === "ar" && node.__arabicOriginal) {
+        node.nodeValue = node.nodeValue.replace(original, node.__arabicOriginal);
+      } else if (lang === "en" && translations[original]) {
+        node.__arabicOriginal = original;
+        node.nodeValue = node.nodeValue.replace(original, translations[original]);
+      }
+    });
+
+    // Translate form hints and accessibility labels as well.
+    const attrs = ["placeholder", "aria-label", "title"];
+    document.querySelectorAll("input, textarea, button, img, [aria-label], [title]").forEach(el => {
+      attrs.forEach(attr => {
+        if (!el.hasAttribute(attr)) return;
+        const val = el.getAttribute(attr);
+        if (lang === "en" && translations[val]) {
+          if (!el.dataset["original" + attr]) el.dataset["original" + attr] = val;
+          el.setAttribute(attr, translations[val]);
+        } else if (lang === "ar" && el.dataset["original" + attr]) {
+          el.setAttribute(attr, el.dataset["original" + attr]);
+        }
+      });
+    });
+
+    // Rebuild JS-generated cards and gallery using the selected language.
+    if (typeof renderServices === "function") renderServices();
+    if (typeof renderCategories === "function") renderCategories();
+    if (typeof activeCategory !== "undefined" && activeCategory && typeof renderGallery === "function") {
+      galleryTitle.textContent = siteText(activeCategory.name);
+      renderGallery();
+    }
+    const dark = (localStorage.getItem("siteTheme") || "light") === "dark";
+    document.getElementById("themeToggle").textContent = dark ? "☀️" : "🌙";
+  }
+
+  function applyTheme(theme) {
+    root.classList.remove("site-light", "site-dark");
+    root.classList.add("site-" + theme);
+    localStorage.setItem("siteTheme", theme);
+    document.getElementById("themeToggle").textContent = theme === "dark" ? "☀️" : "🌙";
+  }
+
+  document.getElementById("languageToggle").addEventListener("click", function () {
+    const next = (localStorage.getItem("siteLanguage") || "ar") === "ar" ? "en" : "ar";
+    localStorage.setItem("siteLanguage", next);
+    translatePage(next);
+  });
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    const next = (localStorage.getItem("siteTheme") || "light") === "light" ? "dark" : "light";
+    applyTheme(next);
+  });
+
+  applyTheme(localStorage.getItem("siteTheme") || "light");
+  translatePage(localStorage.getItem("siteLanguage") || "ar");
+})();
+</script>
+
+<!-- زر واتساب ثابت أسفل الصفحة -->
+<a
+  class="whatsapp-float"
+  href="https://wa.me/201270496565"
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="تواصل معنا عبر واتساب"
+  title="تواصل معنا عبر واتساب"
+>
+  <svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16.02 3C8.86 3 3.04 8.79 3.04 15.92c0 2.28.6 4.5 1.75 6.47L3 29l6.8-1.77a13.1 13.1 0 0 0 6.21 1.57h.01c7.15 0 12.98-5.8 12.98-12.93A12.83 12.83 0 0 0 25.2 6.7 12.9 12.9 0 0 0 16.02 3zm0 23.6h-.01c-1.94 0-3.85-.52-5.5-1.5l-.4-.24-4.03 1.05 1.08-3.91-.26-.41a10.65 10.65 0 0 1-1.64-5.67c0-5.9 4.83-10.7 10.77-10.7 2.88 0 5.59 1.11 7.63 3.14a10.6 10.6 0 0 1 3.15 7.57c0 5.9-4.84 10.67-10.79 10.67zm5.91-8.01c-.32-.16-1.9-.93-2.2-1.03-.3-.11-.51-.16-.73.16-.21.32-.83 1.03-1.02 1.24-.19.22-.38.24-.7.08-.32-.16-1.35-.49-2.57-1.55-.95-.83-1.59-1.85-1.78-2.17-.19-.32-.02-.49.14-.65.14-.14.32-.38.48-.57.16-.19.21-.32.32-.54.11-.21.06-.4-.03-.56-.08-.16-.73-1.75-1-2.4-.26-.62-.53-.54-.73-.55h-.62c-.22 0-.57.08-.86.4-.3.32-1.13 1.1-1.13 2.68s1.16 3.11 1.32 3.33c.16.21 2.28 3.46 5.52 4.85.77.33 1.37.53 1.84.68.77.24 1.47.21 2.02.13.62-.09 1.9-.78 2.17-1.53.27-.75.27-1.4.19-1.53-.08-.14-.3-.22-.62-.38z"/>
+  </svg>
+</a>
+
 
 </body>
 </html>
