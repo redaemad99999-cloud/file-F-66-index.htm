@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
@@ -527,7 +528,7 @@ function openWhatsApp(message) {
   window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(message), "_blank", "noopener");
 }
 
-// ---------- إرسال الطلب: بيتحفظ في قاعدة البيانات ثم يفتح واتساب ----------
+// ---------- إرسال الطلب ----------
 const readyUid = (async () => {
   try {
     await auth.authStateReady();
@@ -705,67 +706,82 @@ onValue(ref(db, "content/gallery"), snap => {
   if (activeSection) renderGallery();
 });
 
-// ---------- الإحصائيات ----------
-onValue(ref(db, "stats/visits"), snap => { $("statVisits").textContent = showNumber(snap.val()); }, () => { $("statVisits").textContent = "—"; });
-onValue(ref(db, "stats/orders"), snap => { $("statOrders").textContent = showNumber(snap.val()); }, () => { $("statOrders").textContent = "—"; });
-
-(async () => {
-  try {
-    const uid = await readyUid;
-    if (!uid) throw new Error("no auth");
-    if (!sessionStorage.getItem("loloVisitCounted")) {
-      await runTransaction(ref(db, "stats/visits"), c => (Number(c) || 0) + 1);
-      sessionStorage.setItem("loloVisitCounted", "1");
-    }
-    const conn = push(ref(db, `presence/${uid}`));
-    onDisconnect(conn).remove();
-    await set(conn, true);
-    onValue(ref(db, "presence"), snap => {
-      let total = 0;
-      snap.forEach(u => { total += u.size; });
-      $("statOnline").textContent = showNumber(total);
-    }, () => { $("statOnline").textContent = "—"; });
-  } catch (err) {
-    console.error("Firebase error:", err);
-    $("statOnline").textContent = "—";
-  }
-})();
-
-// ---------- الوضع الداكن/الفاتح واللغة ----------
-const savedTheme = localStorage.getItem("loloTheme") || "light";
-document.documentElement.dataset.theme = savedTheme;
-$("themeBtn").textContent = savedTheme === "dark" ? "☀️" : "🌙";
-$("themeBtn").addEventListener("click", () => {
-  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
-  document.documentElement.dataset.theme = next;
-  localStorage.setItem("loloTheme", next);
-  $("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
+// ---------- الإحصائيات والحضور ----------
+onValue(ref(db, "stats/orders"), snap => {
+  $("statOrders").textContent = showNumber(snap.val());
 });
 
-let lang = localStorage.getItem("loloLang") || "ar";
-function applyLang() {
-  const en = lang === "en";
-  document.documentElement.lang = en ? "en" : "ar";
-  document.documentElement.dir = en ? "ltr" : "rtl";
-  $("langBtn").textContent = en ? "العربية" : "English";
-  document.querySelectorAll("[data-en]").forEach(node => {
-    if (!node.dataset.ar) node.dataset.ar = node.innerHTML;
-    node.innerHTML = en ? node.dataset.en : node.dataset.ar;
+onValue(ref(db, "stats/visits"), snap => {
+  $("statVisits").textContent = showNumber(snap.val());
+});
+
+onValue(ref(db, ".info/connected"), snap => {
+  if (!snap.val()) return;
+  readyUid.then(uid => {
+    if (!uid) return;
+    const presenceRef = ref(db, `presence/${uid}`);
+    set(presenceRef, { online: true, lastSeen: serverTimestamp() }).catch(() => {});
+    onDisconnect(presenceRef).remove().catch(() => {});
+  });
+});
+
+onValue(ref(db, "presence"), snap => {
+  const count = snap.exists() ? Object.keys(snap.val()).length : 0;
+  $("statOnline").textContent = showNumber(count);
+});
+
+if (!sessionStorage.getItem("lolo_counted_visit")) {
+  sessionStorage.setItem("lolo_counted_visit", "1");
+  readyUid.then(() => {
+    runTransaction(ref(db, "stats/visits"), c => (Number(c) || 0) + 1).catch(() => {});
   });
 }
-$("langBtn").addEventListener("click", () => {
-  lang = lang === "ar" ? "en" : "ar";
-  localStorage.setItem("loloLang", lang);
-  applyLang();
+
+// ---------- الوضع الليلي واللغة ----------
+const themeBtn = $("themeBtn");
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem("lolo_theme", theme);
+  themeBtn.textContent = theme === "dark" ? "☀️" : "🌙";
+}
+applyTheme(localStorage.getItem("lolo_theme") || "light");
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
 });
 
-// ---------- التشغيل ----------
-renderSections();
-renderServices();
+const langBtn = $("langBtn");
+let isEn = false;
+const arCache = new Map();
+function applyLang(en) {
+  isEn = en;
+  document.documentElement.lang = en ? "en" : "ar";
+  document.documentElement.dir = en ? "ltr" : "rtl";
+  langBtn.textContent = en ? "العربية" : "English";
+  document.querySelectorAll("[data-en]").forEach(node => {
+    if (!arCache.has(node)) arCache.set(node, node.innerHTML);
+    if (en) {
+      node.dataset.ar = arCache.get(node);
+      node.innerHTML = node.dataset.en;
+    } else if (node.dataset.ar) {
+      node.innerHTML = node.dataset.ar;
+    }
+  });
+}
+langBtn.addEventListener("click", () => applyLang(!isEn));
+
+// ---------- إغلاق النوافذ بـ Escape والتهيئة ----------
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if ($("lightbox").classList.contains("active")) closeLightbox();
+  else if ($("orderModal").classList.contains("active")) closeModal();
+});
+
 renderOffers();
-applyLang();
+renderServices();
+renderSections();
 </script>
 </body>
 </html>
 
-
+```
